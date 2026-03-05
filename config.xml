@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns:tizen="http://tizen.org/ns/widgets"
+        xmlns="http://www.w3.org/ns/widgets"
+        id="http://padeldev.com"
+        version="2.0.2"
+        height="1080"
+        width="1920"
+        viewmodes="maximized">
+
+    <tizen:application id="padeldevtv.PadelStatsTV"
+                       package="padeldevtv"
+                       required_version="2.3"/>
+
+    <content src="index.html"/>
+
+    <name>Padel Stats TV</name>
+
+    <author href="https://padeldev.com"
+            email="info@padeldev.com">Clever-Net LLC</author>
+
+    <icon src="logo.png"/>
+
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <tizen:profile name="tv-samsung"/>
+
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+
+    <!-- Accès réseau strict -->
+    <access origin="https://ws.padeldev.com"/>
+    <access origin="https://padeldev.s3.us-east-1.amazonaws.com" subdomains="true"/>
+    <access origin="https://zyc2xjpbhtmjin7bdqk77ryojq0rwonh.lambda-url.eu-west-3.on.aws"/>
+
+    <!-- Navigation autorisée uniquement vers vos domaines -->
+    <tizen:allow-navigation>
+        https://ws.padeldev.com/*
+        https://padeldev.s3.us-east-1.amazonaws.com
+        https://zyc2xjpbhtmjin7bdqk77ryojq0rwonh.lambda-url.eu-west-3.on.aws/*
+    </tizen:allow-navigation>
+
+    <!-- CSP stricte conforme review Samsung -->
+    <tizen:content-security-policy>
+        default-src 'self';
+        connect-src 'self'
+            https://ws.padeldev.com
+            https://padeldev.s3.us-east-1.amazonaws.com
+            https://zyc2xjpbhtmjin7bdqk77ryojq0rwonh.lambda-url.eu-west-3.on.aws;
+        img-src 'self' data:
+            https://ws.padeldev.com
+            https://padeldev.s3.us-east-1.amazonaws.com;
+        script-src 'self';
+        style-src 'self';
+        frame-src
+            https://ws.padeldev.com
+            https://padeldev.s3.us-east-1.amazonaws.com;
+        object-src 'none';
+    </tizen:content-security-policy>
+
+    <tizen:setting screen-orientation="landscape"
+                   context-menu="disable"
+                   background-support="disable"
+                   encryption="disable"
+                   install-location="auto"
+                   hwkey-event="enable"/>
+</widget>
