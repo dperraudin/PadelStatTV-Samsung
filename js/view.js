@@ -29,7 +29,7 @@ function isAllowedUrl(u) {
     // 🔐 Whitelist stricte
     return (
       host === 'ws.padeldev.com' ||
-      host === 'padeldev.s3.eu-west-3.amazonaws.com'
+      host === 'padeldev.s3.us-east-1.amazonaws.com'
     );
   } catch (e) {
     return false;
