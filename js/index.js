@@ -100,6 +100,7 @@ function connectTV() {
   var url =
    'https://ws.padeldev.com/stat/tv/connect?key=' +
     encodeURIComponent(storedKey) +
+   '&appversion=2.1.0' +
    '&output=json' +
    '&screen=' +
     screenWidth +
@@ -108,33 +109,30 @@ function connectTV() {
 
   console.log('[CONNECT]', url);
 
-  fetch(url)
-    .then(function (response) {
-      if (!response.ok) throw new Error('HTTP' + response.status);
-      return response.json();
-    })
-    .then(function (data) {
+  httpGetJson(url, 8000, function (err, data) {
 
-      console.log('[CONNECT RESPONSE]', data);
+    if (err) {
+      console.error('Connect error:', err);
+      return;
+    }
 
-      if (!data || !data.res || data.res.status !=='Success') {
-        console.warn('Invalid response');
-        return;
-      }
+    console.log('[CONNECT RESPONSE]', data);
 
-      if (!data.tv || !data.tv.key) {
-        console.warn('Missing tv.key');
-        return;
-      }
+    if (!data || !data.res || data.res.status !== 'Success') {
+      console.warn('Invalid response');
+      return;
+    }
 
-      var newKey = data.tv.key.trim();
+    if (!data.tv || !data.tv.key) {
+      console.warn('Missing tv.key');
+      return;
+    }
 
-      storeKey(newKey);
-      updateUI(data.tv);
-    })
-    .catch(function (error) {
-      console.error('Connect error:', error);
-    });
+    var newKey = data.tv.key.trim();
+
+    storeKey(newKey);
+    updateUI(data.tv);
+  });
 }
 
 /* ---------------- INIT ---------------- */
